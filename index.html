@@ -1,288 +1,525 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>العنود عويض البقمي | دبلوم ذكاء اصطناعي</title>
-  <meta name="description" content="الموقع الشخصي للعنود عويض البقمي - تخصص دبلوم ذكاء اصطناعي وتطوير الويب Alromansiah، يعرض المهارات وطرق التواصل." />
+  <meta
+    name="description"
+    content="بوابة أفق الإلكترونية لخدمات الموظفين: تقديم طلبات الإجازات، الدعم الفني، حجز القاعات، تحديث البيانات، شهادات التعريف، والاقتراحات بكل سهولة."
+  />
+  <meta name="theme-color" content="#0F1E3D" />
+  <title>أفق | بوابة خدمات الموظفين</title>
+
+  <!-- Inline SVG Favicon (prevents 404 console error) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F1E3D'/%3E%3Cpath d='M14 44h36' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M20 37c2.4-7 7.2-12 12-12s9.6 5 12 12' fill='none' stroke='%2338BDF8' stroke-width='5.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='17' r='4' fill='%23fff'/%3E%3C/svg%3E"
+  />
+
+  <!-- Pre-compiled Tailwind CSS (zero runtime JS blocking) -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Non-blocking Google Fonts (IBM Plex Sans Arabic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
 </head>
-<body>
-  <!-- خلفية جمالية ناعمة -->
-  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-ofoq-500/20 selection:text-ofoq-900">
 
-  <!-- شريط التنقل -->
-  <header class="navbar">
-    <div class="container nav-content">
-      <a href="#hero" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>العنود عويض البقمي</span>
-      </a>
-      <nav aria-label="التنقل الرئيسي">
-        <ul class="nav-links">
-          <li><a href="#hero">الرئيسية</a></li>
-          <li><a href="#about">نبذة عني</a></li>
-          <li><a href="#skills">مهاراتي</a></li>
-          <li><a href="#contact" class="nav-cta">تواصل معي</a></li>
-        </ul>
+  <!-- ==================== 1. الرأس بشعار نصي وشريط تنقل (Header) ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-[72px] gap-4">
+
+        <!-- الشعار النصي -->
+        <a href="#home" class="inline-flex items-baseline gap-2 group focus:outline-none">
+          <span class="text-2xl font-bold tracking-tight text-ofoq-900 group-hover:text-ofoq-700 transition-colors">
+            أفق
+          </span>
+          <span class="hidden sm:inline-block text-xs font-medium text-slate-500 border-r border-slate-300 pr-2">
+            بوابة خدمات الموظفين
+          </span>
+        </a>
+
+        <!-- شريط التنقل (سطح المكتب) -->
+        <nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-1">
+          <a href="#home" data-nav-link class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-ofoq-700 bg-ofoq-50 transition-colors">الرئيسية</a>
+          <a href="#services" data-nav-link class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-ofoq-900 hover:bg-slate-100 transition-colors">الخدمات</a>
+          <a href="#faq" data-nav-link class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-ofoq-900 hover:bg-slate-100 transition-colors">الأسئلة الشائعة</a>
+          <a href="#footer" data-nav-link class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-ofoq-900 hover:bg-slate-100 transition-colors">تواصل معنا</a>
+        </nav>
+
+        <!-- زر سريع + زر قائمة الجوال -->
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            data-open-request-modal
+            class="hidden sm:inline-flex items-center px-4 py-2 rounded-xl bg-ofoq-900 hover:bg-ofoq-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all active:scale-[0.98]"
+          >
+            ابدئي طلبك
+          </button>
+
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            aria-expanded="false"
+            aria-label="فتح قائمة التنقل"
+            class="md:hidden p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-colors"
+          >
+            <svg id="menuIconOpen" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+            <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- القائمة المتجاوبة للجوال -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white">
+      <nav aria-label="قائمة الجوال" class="px-4 py-4 space-y-1.5">
+        <a href="#home" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-ofoq-900 bg-ofoq-50">الرئيسية</a>
+        <a href="#services" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">الخدمات</a>
+        <a href="#faq" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">الأسئلة الشائعة</a>
+        <a href="#footer" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">تواصل معنا</a>
+        <div class="pt-2">
+          <button
+            type="button"
+            data-open-request-modal
+            class="w-full py-2.5 rounded-xl bg-ofoq-900 hover:bg-ofoq-800 text-white text-sm font-semibold transition-colors"
+          >
+            ابدئي طلبك
+          </button>
+        </div>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- القسم الترحيبي -->
-    <section id="hero" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <div class="status-badge">
-            <span class="pulse" aria-hidden="true"></span>
-            مرحباً بك في موقعي الشخصي
-          </div>
-          <h1>
-            أنا <span class="gradient-text">العنود عويض البقمي</span>
-          </h1>
-          <p class="hero-role">دبلوم ذكاء اصطناعي &bull; تطوير الويب Alromansiah</p>
-          <p class="hero-desc">
-            مهتمة بمجال الذكاء الاصطناعي، تحليل البيانات، وبناء الحلول التقنية الحديثة.
-            أسعى دائماً لتطوير مهاراتي التقنية والعملية وتطبيق ما أتعلمه في مشاريع مبتكرة وذات أثر.
-          </p>
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">تواصل معي</a>
-            <a href="#skills" class="btn btn-secondary">استعراض مهاراتي</a>
-          </div>
-        </div>
+    <!-- ==================== 2. القسم الترحيبي (Hero Section) ==================== -->
+    <section id="home" class="py-8 sm:py-12">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="hero-bg relative overflow-hidden rounded-3xl px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20 text-white shadow-elevated text-center">
+          <!-- إضاءة خلفية ناعمة -->
+          <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-ofoq-400/15 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-sky-300/15 blur-3xl"></div>
 
-        <!-- بطاقة تعريفية بتصميم تقني -->
-        <aside class="profile-card" aria-label="البطاقة التعريفية">
-          <div class="profile-avatar" aria-hidden="true">ع</div>
-          <h2 class="profile-name">العنود عويض البقمي</h2>
-          <p class="profile-major">دبلوم ذكاء اصطناعي</p>
+          <div class="relative z-10 max-w-2xl mx-auto space-y-6">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-sky-100 backdrop-blur-sm">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              البوابة الإلكترونية الموحّدة لخدمات الموظفين
+            </span>
 
-          <div class="profile-divider"></div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+              مرحبًا بك في <span class="text-sky-300">بوابة أفق</span>
+            </h1>
 
-          <ul class="profile-meta">
-            <li>
-              <span class="meta-label">التخصص</span>
-              <span class="meta-value">دبلوم ذكاء اصطناعي</span>
-            </li>
-            <li>
-              <span class="meta-label">تطوير الويب</span>
-              <span class="meta-value">Alromansiah</span>
-            </li>
-            <li>
-              <span class="meta-label">البريد الإلكتروني</span>
-              <a class="meta-value meta-link" href="mailto:alanood.albqami9@gmail.com">
-                alanood.albqami9@gmail.com
-              </a>
-            </li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <!-- قسم نبذة عني -->
-    <section id="about" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">نبذة عني</span>
-          <h2>شغف بالتقنية والذكاء الاصطناعي</h2>
-          <p>
-            أدرس وأتخصص في دبلوم الذكاء الاصطناعي، مع اهتمام كبير بفهم كيفية توظيف البيانات
-            والخوارزميات وأدوات التقنية الحديثة لحل المشكلات وتسهيل الحياة اليومية.
-          </p>
-        </div>
-
-        <div class="highlights-grid">
-          <article class="glass-card highlight-card">
-            <div class="card-icon" aria-hidden="true">AI</div>
-            <h3>الذكاء الاصطناعي</h3>
-            <p>فهم مفاهيم الذكاء الاصطناعي وتعلم الآلة وتطبيقاتها العملية في مختلف المجالات.</p>
-          </article>
-
-          <article class="glass-card highlight-card">
-            <div class="card-icon" aria-hidden="true">&lt;/&gt;</div>
-            <h3>تطوير الويب Alromansiah</h3>
-            <p>العمل على تطوير وبناء واجهات ويب مرتبة ومتجاوبة باستخدام HTML و CSS مع أساسيات البرمجة بلغة Python.</p>
-          </article>
-
-          <article class="glass-card highlight-card">
-            <div class="card-icon" aria-hidden="true">★</div>
-            <h3>التعلم المستمر</h3>
-            <p>الالتزام بتطوير المهارات الذاتية والعمل الجماعي ومواكبة أحدث التقنيات.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- قسم المهارات -->
-    <section id="skills" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">مهاراتي</span>
-          <h2>المهارات التقنية والشخصية</h2>
-          <p>مجموعة من المهارات التي أعمل على تطويرها وتطبيقها خلال رحلتي في مجال الذكاء الاصطناعي.</p>
-        </div>
-
-        <div class="skills-layout">
-          <!-- المهارات التقنية مع أشرطة مستوى -->
-          <div class="glass-card skills-box">
-            <h3>المهارات التقنية</h3>
-
-            <div class="skill-item">
-              <div class="skill-info">
-                <span>أساسيات الذكاء الاصطناعي وتعلم الآلة</span>
-                <span>85%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-fill" style="width: 85%;"></div>
-              </div>
-            </div>
-
-            <div class="skill-item">
-              <div class="skill-info">
-                <span>برمجة بايثون (Python)</span>
-                <span>80%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-fill" style="width: 80%;"></div>
-              </div>
-            </div>
-
-            <div class="skill-item">
-              <div class="skill-info">
-                <span>تحليل البيانات وتنظيمها</span>
-                <span>80%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-fill" style="width: 80%;"></div>
-              </div>
-            </div>
-
-            <div class="skill-item">
-              <div class="skill-info">
-                <span>تصميم صفحات الويب (HTML &amp; CSS)</span>
-                <span>85%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-fill" style="width: 85%;"></div>
-              </div>
-            </div>
-
-            <div class="skill-item">
-              <div class="skill-info">
-                <span>هندسة الأوامر (Prompt Engineering)</span>
-                <span>90%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-fill" style="width: 90%;"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- الأدوات والمهارات الشخصية -->
-          <div class="skills-side">
-            <div class="glass-card skills-box">
-              <h3>الأدوات والتقنيات</h3>
-              <div class="tags-list">
-                <span class="tag">Python</span>
-                <span class="tag">HTML5</span>
-                <span class="tag">CSS3</span>
-                <span class="tag">أدوات الذكاء الاصطناعي</span>
-                <span class="tag">تحليل البيانات</span>
-                <span class="tag">Microsoft Office</span>
-                <span class="tag">التصميم المتجاوب</span>
-              </div>
-            </div>
-
-            <div class="glass-card skills-box">
-              <h3>المهارات الشخصية</h3>
-              <div class="tags-list">
-                <span class="tag tag-soft">حل المشكلات</span>
-                <span class="tag tag-soft">العمل الجماعي</span>
-                <span class="tag tag-soft">إدارة الوقت</span>
-                <span class="tag tag-soft">التواصل الفعّال</span>
-                <span class="tag tag-soft">سرعة التعلم</span>
-                <span class="tag tag-soft">التفكير التحليلي</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- قسم طرق التواصل -->
-    <section id="contact" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">طرق التواصل</span>
-          <h2>يسعدني تواصلك معي</h2>
-          <p>يمكنك التواصل معي مباشرة عبر البريد الإلكتروني للاستفسارات، الفرص التدريبية، أو التعاون في المشاريع.</p>
-        </div>
-
-        <div class="contact-grid">
-          <!-- بطاقة البريد الإلكتروني -->
-          <div class="glass-card contact-info-card">
-            <h3>معلومات التواصل المباشر</h3>
-            <p class="contact-note">
-              أرحب بجميع الرسائل المتعلقة بمجال الذكاء الاصطناعي، التدريب التعاوني، والمشاريع التقنية.
+            <p class="text-sm sm:text-base lg:text-lg text-slate-200/90 leading-relaxed">
+              منصتك الرقمية المتكاملة لإنجاز جميع معاملاتك وطلباتك الوظيفية بكل سرعة وسهولة، من طلب الإجازات والدعم الفني وحتى إصدار شهادات التعريف وحجز القاعات.
             </p>
 
-            <a href="mailto:alanood.albqami9@gmail.com" class="contact-channel">
-              <div class="channel-icon" aria-hidden="true">✉</div>
-              <div class="channel-details">
-                <span class="channel-label">البريد الإلكتروني</span>
-                <span class="channel-value" dir="ltr">alanood.albqami9@gmail.com</span>
-              </div>
-            </a>
-
-            <div class="contact-actions">
-              <a href="mailto:alanood.albqami9@gmail.com?subject=تواصل%20من%20الموقع%20الشخصي" class="btn btn-primary btn-full">
-                إرسال بريد إلكتروني الآن
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                data-open-request-modal
+                class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-ofoq-500 hover:bg-ofoq-400 text-white text-sm sm:text-base font-bold shadow-lg shadow-sky-950/30 transition-all active:scale-[0.98]"
+              >
+                <span>ابدئي طلبك</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+                </svg>
+              </button>
+              <a
+                href="#services"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm sm:text-base font-semibold backdrop-blur-sm transition-colors"
+              >
+                <span>استعراض الخدمات</span>
               </a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <!-- نموذج رسالة سريع يعمل عبر البريد بدون JavaScript -->
-          <form
-            class="glass-card contact-form"
-            action="mailto:alanood.albqami9@gmail.com"
-            method="post"
-            enctype="text/plain"
-          >
-            <h3>أرسل رسالة سريعة</h3>
+    <!-- ==================== 3. شبكة الخدمات الست (6 Services Grid) ==================== -->
+    <section id="services" class="py-10 sm:py-14 scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-            <div class="form-group">
-              <label for="sender-name">الاسم</label>
-              <input id="sender-name" name="الاسم" type="text" placeholder="اكتب اسمك الكريم" required />
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-block text-xs font-bold text-ofoq-600 bg-ofoq-50 px-3.5 py-1 rounded-full mb-2.5">
+            الخدمات الإلكترونية
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ofoq-900">خدمات الموظفين</h2>
+          <p class="text-sm sm:text-base text-slate-500 mt-2">
+            اختر الخدمة المطلوبة أدناه لتقديم طلبك مباشرة وبخطوات بسيطة.
+          </p>
+        </div>
+
+        <!-- شبكة 6 خدمات: عمود للجوال، عمودان للآيباد، 3 أعمدة للكمبيوتر -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- 1. طلب إجازة -->
+          <article class="group bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft hover:border-ofoq-300 hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 group-hover:bg-sky-500 group-hover:text-white flex items-center justify-center transition-colors mb-5">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-ofoq-900">طلب إجازة</h3>
+              <p class="text-sm text-slate-500 leading-relaxed mt-2">
+                تقديم طلبات الإجازات السنوية والمرضية والاضطرارية ومتابعة اعتمادها بسهولة.
+              </p>
             </div>
+            <button
+              type="button"
+              data-open-request-modal="طلب إجازة"
+              class="mt-6 w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-ofoq-900 text-ofoq-800 hover:text-white text-xs font-bold transition-colors"
+            >
+              <span>تقديم الطلب</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+              </svg>
+            </button>
+          </article>
 
-            <div class="form-group">
-              <label for="sender-email">بريدك الإلكتروني</label>
-              <input id="sender-email" name="البريد الإلكتروني" type="email" placeholder="name@example.com" dir="ltr" required />
+          <!-- 2. طلب دعم فني -->
+          <article class="group bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft hover:border-ofoq-300 hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-violet-50 text-violet-600 group-hover:bg-violet-600 group-hover:text-white flex items-center justify-center transition-colors mb-5">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-ofoq-900">طلب دعم فني</h3>
+              <p class="text-sm text-slate-500 leading-relaxed mt-2">
+                رفع تذاكر الأعطال التقنية، طلبات البريد الإلكتروني، وصلاحيات الأنظمة الداخلية.
+              </p>
             </div>
+            <button
+              type="button"
+              data-open-request-modal="طلب دعم فني"
+              class="mt-6 w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-ofoq-900 text-ofoq-800 hover:text-white text-xs font-bold transition-colors"
+            >
+              <span>تقديم الطلب</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+              </svg>
+            </button>
+          </article>
 
-            <div class="form-group">
-              <label for="sender-message">الرسالة</label>
-              <textarea id="sender-message" name="الرسالة" rows="4" placeholder="اكتب رسالتك هنا..." required></textarea>
+          <!-- 3. حجز قاعة -->
+          <article class="group bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft hover:border-ofoq-300 hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center transition-colors mb-5">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-ofoq-900">حجز قاعة</h3>
+              <p class="text-sm text-slate-500 leading-relaxed mt-2">
+                حجز قاعات الاجتماعات وورش العمل مع تحديد الوقت وعدد الحضور والتجهيزات.
+              </p>
             </div>
+            <button
+              type="button"
+              data-open-request-modal="حجز قاعة"
+              class="mt-6 w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-ofoq-900 text-ofoq-800 hover:text-white text-xs font-bold transition-colors"
+            >
+              <span>تقديم الطلب</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+              </svg>
+            </button>
+          </article>
 
-            <button type="submit" class="btn btn-primary btn-full">فتح تطبيق البريد وإرسال</button>
-          </form>
+          <!-- 4. تحديث البيانات -->
+          <article class="group bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft hover:border-ofoq-300 hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 group-hover:bg-teal-600 group-hover:text-white flex items-center justify-center transition-colors mb-5">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-ofoq-900">تحديث البيانات</h3>
+              <p class="text-sm text-slate-500 leading-relaxed mt-2">
+                تعديل بيانات التواصل، العنوان الوطني، والمؤهلات العلمية في ملفك الوظيفي.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-open-request-modal="تحديث البيانات"
+              class="mt-6 w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-ofoq-900 text-ofoq-800 hover:text-white text-xs font-bold transition-colors"
+            >
+              <span>تقديم الطلب</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+              </svg>
+            </button>
+          </article>
+
+          <!-- 5. شهادة تعريف -->
+          <article class="group bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft hover:border-ofoq-300 hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center transition-colors mb-5">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-ofoq-900">شهادة تعريف</h3>
+              <p class="text-sm text-slate-500 leading-relaxed mt-2">
+                إصدار خطاب تعريف بالعمل أو الراتب معتمد باللغتين العربية والإنجليزية.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-open-request-modal="شهادة تعريف"
+              class="mt-6 w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-ofoq-900 text-ofoq-800 hover:text-white text-xs font-bold transition-colors"
+            >
+              <span>تقديم الطلب</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+              </svg>
+            </button>
+          </article>
+
+          <!-- 6. الاقتراحات -->
+          <article class="group bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft hover:border-ofoq-300 hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center transition-colors mb-5">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-ofoq-900">الاقتراحات</h3>
+              <p class="text-sm text-slate-500 leading-relaxed mt-2">
+                شارك أفكارك ومقترحاتك التطويرية لتحسين بيئة العمل وجودة الخدمات الداخلية.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-open-request-modal="الاقتراحات"
+              class="mt-6 w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-ofoq-900 text-ofoq-800 hover:text-white text-xs font-bold transition-colors"
+            >
+              <span>تقديم الطلب</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+              </svg>
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. الأسئلة الشائعة بوسم details (FAQ Section) ==================== -->
+    <section id="faq" class="py-12 sm:py-16 bg-white border-t border-slate-200/80 scroll-mt-20">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-block text-xs font-bold text-ofoq-600 bg-ofoq-50 px-3.5 py-1 rounded-full mb-2.5">
+            مركز المساعدة
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ofoq-900">الأسئلة الشائعة</h2>
+          <p class="text-sm sm:text-base text-slate-500 mt-2">
+            إجابات سريعة على أكثر الاستفسارات تداولًا حول خدمات بوابة أفق.
+          </p>
+        </div>
+
+        <div class="space-y-3.5">
+
+          <details class="group rounded-2xl border border-slate-200 bg-slate-50/60 open:bg-white open:border-ofoq-300 open:shadow-soft transition-all" open>
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 sm:px-6 sm:py-5 font-bold text-sm sm:text-base text-ofoq-900">
+              <span>كيف يمكنني تقديم طلب إجازة ومتابعة حالته؟</span>
+              <span class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-ofoq-700 flex items-center justify-center shrink-0 group-open:bg-ofoq-900 group-open:text-white group-open:border-ofoq-900 transition-colors">
+                <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+              </span>
+            </summary>
+            <div class="px-5 pb-5 sm:px-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3.5">
+              يمكنك الضغط على بطاقة «طلب إجازة» أو زر «ابدئي طلبك» في أعلى الصفحة، ثم تحديد نوع الإجازة والتاريخ والملاحظات، وسيُحال الطلب تلقائيًا للمدير المباشر خلال دقائق.
+            </div>
+          </details>
+
+          <details class="group rounded-2xl border border-slate-200 bg-slate-50/60 open:bg-white open:border-ofoq-300 open:shadow-soft transition-all">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 sm:px-6 sm:py-5 font-bold text-sm sm:text-base text-ofoq-900">
+              <span>كم يستغرق إصدار شهادة التعريف بالراتب أو العمل؟</span>
+              <span class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-ofoq-700 flex items-center justify-center shrink-0 group-open:bg-ofoq-900 group-open:text-white group-open:border-ofoq-900 transition-colors">
+                <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+              </span>
+            </summary>
+            <div class="px-5 pb-5 sm:px-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3.5">
+              تُصدر شهادات التعريف الإلكترونية المعتمدة بشكل فوري أو خلال يوم عمل واحد كحد أقصى في حال طلب تصديق خاص لجهة محددة.
+            </div>
+          </details>
+
+          <details class="group rounded-2xl border border-slate-200 bg-slate-50/60 open:bg-white open:border-ofoq-300 open:shadow-soft transition-all">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 sm:px-6 sm:py-5 font-bold text-sm sm:text-base text-ofoq-900">
+              <span>ما مدة الاستجابة لطلبات الدعم الفني؟</span>
+              <span class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-ofoq-700 flex items-center justify-center shrink-0 group-open:bg-ofoq-900 group-open:text-white group-open:border-ofoq-900 transition-colors">
+                <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+              </span>
+            </summary>
+            <div class="px-5 pb-5 sm:px-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3.5">
+              يتم التعامل مع التذاكر العاجلة خلال ساعتين عمل، والطلبات التقنية الاعتيادية خلال 24 ساعة عمل عبر فريق تقنية المعلومات.
+            </div>
+          </details>
+
+          <details class="group rounded-2xl border border-slate-200 bg-slate-50/60 open:bg-white open:border-ofoq-300 open:shadow-soft transition-all">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 sm:px-6 sm:py-5 font-bold text-sm sm:text-base text-ofoq-900">
+              <span>هل يمكنني حجز قاعة اجتماعات لعدة ساعات أو أيام؟</span>
+              <span class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-ofoq-700 flex items-center justify-center shrink-0 group-open:bg-ofoq-900 group-open:text-white group-open:border-ofoq-900 transition-colors">
+                <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+              </span>
+            </summary>
+            <div class="px-5 pb-5 sm:px-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3.5">
+              نعم، يمكنك عبر خدمة «حجز قاعة» اختيار التاريخ والمدة وتحديد التجهيزات المطلوبة مثل شاشات العرض أو نظام الاجتماعات المرئية.
+            </div>
+          </details>
+
+          <details class="group rounded-2xl border border-slate-200 bg-slate-50/60 open:bg-white open:border-ofoq-300 open:shadow-soft transition-all">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 sm:px-6 sm:py-5 font-bold text-sm sm:text-base text-ofoq-900">
+              <span>هل تصل اقتراحاتي إلى الإدارة المعنية بسرية؟</span>
+              <span class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-ofoq-700 flex items-center justify-center shrink-0 group-open:bg-ofoq-900 group-open:text-white group-open:border-ofoq-900 transition-colors">
+                <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+              </span>
+            </summary>
+            <div class="px-5 pb-5 sm:px-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3.5">
+              نعم، تُراجع جميع المقترحات بسرية تامة من قبل فريق تجربة الموظف والتطوير المؤسسي، ويتم الرد على المقترحات المعتمدة ومتابعة تنفيذها.
+            </div>
+          </details>
+
         </div>
       </div>
     </section>
   </main>
 
-  <!-- التذييل -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <p>© 2026 العنود عويض البقمي — دبلوم ذكاء اصطناعي. جميع الحقوق محفوظة.</p>
-      <a href="mailto:alanood.albqami9@gmail.com" dir="ltr">alanood.albqami9@gmail.com</a>
+  <!-- ==================== 5. التذييل (Footer) ==================== -->
+  <footer id="footer" class="bg-ofoq-950 text-slate-300 pt-12 pb-8 scroll-mt-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-white/10">
+
+        <!-- عن أفق -->
+        <div class="space-y-3">
+          <div class="inline-flex items-baseline gap-2">
+            <span class="text-2xl font-bold text-white">أفق</span>
+            <span class="text-xs text-sky-300 font-medium">بوابة خدمات الموظفين</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
+            بوابة إلكترونية داخلية تهدف إلى تسهيل خدمات الموظفين وتسريع إنجاز الطلبات اليومية بكل وضوح وموثوقية.
+          </p>
+        </div>
+
+        <!-- روابط سريعة -->
+        <div>
+          <h3 class="text-sm font-bold text-white mb-4">روابط سريعة</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm">
+            <li><a href="#home" class="hover:text-sky-300 transition-colors">الرئيسية</a></li>
+            <li><a href="#services" class="hover:text-sky-300 transition-colors">خدمات الموظفين</a></li>
+            <li><a href="#faq" class="hover:text-sky-300 transition-colors">الأسئلة الشائعة</a></li>
+          </ul>
+        </div>
+
+        <!-- الدعم والتواصل -->
+        <div>
+          <h3 class="text-sm font-bold text-white mb-4">الدعم والتواصل</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-400">
+            <li>البريد الداخلي: <span class="text-slate-200">support@ofoq.sa</span></li>
+            <li>تحويلة الدعم الفني: <span class="text-slate-200">4400</span></li>
+            <li>ساعات العمل: <span class="text-slate-200">الأحد – الخميس (8:00 ص – 4:00 م)</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>© 2026 بوابة أفق لخدمات الموظفين. جميع الحقوق محفوظة.</p>
+        <p>مصممة بـ HTML و Tailwind CSS</p>
+      </div>
     </div>
   </footer>
+
+  <!-- ==================== نافذة تقديم الطلب التفاعلية (Modal) ==================== -->
+  <div id="requestModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ofoq-950/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl w-full max-w-lg shadow-elevated overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 bg-slate-50 border-b border-slate-100">
+        <div>
+          <h3 class="text-base font-bold text-ofoq-900">تقديم طلب إلكتروني</h3>
+          <p class="text-xs text-slate-500">اختر الخدمة وأدخل التفاصيل المطلوبة</p>
+        </div>
+        <button type="button" id="closeRequestModalBtn" class="p-2 rounded-xl text-slate-400 hover:bg-slate-200/70 hover:text-slate-700 transition-colors" aria-label="إغلاق">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="requestForm" class="p-6 space-y-4">
+        <div>
+          <label for="serviceSelect" class="block text-xs font-bold text-slate-700 mb-1.5">نوع الخدمة</label>
+          <select id="serviceSelect" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-ofoq-500">
+            <option value="طلب إجازة">طلب إجازة</option>
+            <option value="طلب دعم فني">طلب دعم فني</option>
+            <option value="حجز قاعة">حجز قاعة</option>
+            <option value="تحديث البيانات">تحديث البيانات</option>
+            <option value="شهادة تعريف">شهادة تعريف</option>
+            <option value="الاقتراحات">الاقتراحات</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="requestDate" class="block text-xs font-bold text-slate-700 mb-1.5">التاريخ المطلوب</label>
+          <input type="date" id="requestDate" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-ofoq-500" />
+        </div>
+
+        <div>
+          <label for="requestDetails" class="block text-xs font-bold text-slate-700 mb-1.5">تفاصيل الطلب</label>
+          <textarea
+            id="requestDetails"
+            rows="3"
+            required
+            placeholder="اكتب وصفًا مختصرًا للطلب أو الملاحظات..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-ofoq-500"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" id="cancelRequestBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-semibold">
+            إلغاء
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-ofoq-900 hover:bg-ofoq-800 text-white text-sm font-semibold shadow-sm transition-colors">
+            إرسال الطلب
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- إشعار منبثق (Toast) -->
+  <div id="toastContainer" aria-live="polite" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
